@@ -362,7 +362,7 @@ SECURITY_REQUIRE_DOCKER=1 make security
 5. 각 image의 CycloneDX SBOM과 JSON report를 `security-reports/`에 만든다.
 
 허용 근거가 없는 finding이나 감사 도구 오류는 gate를 실패시킨다. CI는 pull request,
-main push, 매일 03:17 UTC와 수동 실행에서 `SECURITY_REQUIRE_DOCKER=1`을 사용한다.
+main push와 수동 실행에서 `SECURITY_REQUIRE_DOCKER=1`을 사용한다.
 따라서 Docker daemon이나 scanner를 사용할 수 없는 상태도 성공으로 처리하지 않는다.
 report와 SBOM artifact는 현재 workflow에서 14일 보존한다.
 
@@ -415,8 +415,8 @@ directory-inode lock을 preverify부터 one-off 종료까지 보유하고 Compos
 scan 이후 script 변조는 다음 preverify에서 manifest 불일치로 거부된다.
 
 스캔 통과는 해당 시점의 source, image와 vulnerability database에 대한 증거일 뿐이다.
-미래 zero-day가 절대 0개라고 보장하는 것은 불가능하다. 매일 03:17 UTC gate는 정기 탐지
-지연을 주 단위에서 하루 수준으로 낮추는 운영 보완일 뿐 취약점 부재 보장이 아니다. 운영자는
+미래 zero-day가 절대 0개라고 보장하는 것은 불가능하다. 정기 실행(매일 03:17 UTC)은 2026-12-18에
+껐으므로 새 advisory는 다음 push·pull request·수동 실행 때에야 드러난다. 운영자는
 scanner와 advisory database를 최신으로 유지하고 dependency·digest 갱신, 배포 직전 전체
 scan, artifact 검토와 fail-closed 정책을 계속 운영해야 한다.
 

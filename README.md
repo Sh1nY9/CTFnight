@@ -608,8 +608,8 @@ running인지, `db-roles`·`migrate`가 exited(0)인지, 두 one-shot이 각각 
 
 CI는 `SECURITY_REQUIRE_DOCKER=1`이므로 Docker나 scanner를 사용할 수 없어도 성공으로
 간주하지 않는다. 스캔 결과는 그 실행 시점의 데이터베이스와 build에 대한 근거일 뿐
-미래 zero-day까지 절대 0개라고 보장하지 않는다. 매일 03:17 UTC gate는 정기 탐지 지연을
-주 단위에서 하루 수준으로 낮추는 운영 보완이며 취약점 부재 보장이 아니다. 최신 scanner DB,
+미래 zero-day까지 절대 0개라고 보장하지 않는다. 매일 03:17 UTC 정기 실행은 2026-12-18에 껐으므로
+새 advisory는 다음 push·pull request·수동 실행 때 드러난다. 최신 scanner DB,
 배포 직전 재스캔과 fail-closed 정책을 운영자가 계속 유지해야 한다. 자세한 정책은
 [SECURITY.md](SECURITY.md)를 따른다.
 
